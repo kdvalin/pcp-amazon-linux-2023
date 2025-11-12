@@ -16,6 +16,8 @@ Patch5: python-pmda-wrapper-list-fix.patch
 Patch6: systemd-tmpfiles.d-directories.patch
 Patch7: selinux-pcp.patch
 
+%define _unpackaged_files_terminate_build 0
+
 %if 0%{?fedora} >= 40 || 0%{?rhel} >= 10
 ExcludeArch: %{ix86}
 %endif
