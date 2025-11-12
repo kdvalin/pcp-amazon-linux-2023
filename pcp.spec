@@ -75,7 +75,7 @@ ExcludeArch: %{ix86}
 %endif
 
 # libchan, libhdr_histogram and pmdastatsd
-%if 0%{?fedora} >= 29 || 0%{?rhel} > 7
+%if !%{amazon} && (0%{?fedora} >= 29 || 0%{?rhel} > 7)
 %global disable_statsd 0
 %else
 %global disable_statsd 1
@@ -169,7 +169,7 @@ ExcludeArch: %{ix86}
 
 # No mssql ODBC driver on non-x86 platforms
 %ifarch x86_64
-%if !%{disable_python2} || !%{disable_python3}
+%if !%{amazon} && ( !%{disable_python2} || !%{disable_python3} )
 %global disable_mssql 0
 %else
 %global disable_mssql 1
