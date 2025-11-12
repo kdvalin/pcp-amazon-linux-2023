@@ -54,6 +54,12 @@ ExcludeArch: %{ix86}
 %global disable_selinux 1
 %endif
 
+%if %{amazon}
+%global disable_libvirt 1
+%else
+%global disable_libvirt 0
+%endif
+
 %global disable_snmp 0
 
 # No libpfm devel packages for s390, armv7hl nor for some rhels, disable
@@ -1771,6 +1777,7 @@ extracting performance metrics from HAProxy over the HAProxy stats socket.
 #
 # pcp-pmda-libvirt
 #
+%if !%{disable_libvirt}
 %package pmda-libvirt
 License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) metrics from virtual machines
@@ -1797,6 +1804,7 @@ This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 extracting virtualisation statistics from libvirt about behaviour of guest
 and hypervisor machines.
 # end pcp-pmda-libvirt
+%endif
 
 #
 # pcp-pmda-elasticsearch
@@ -3130,8 +3138,10 @@ exit 0
 %preun pmda-haproxy
 %{pmda_remove "$1" "haproxy"}
 
+%if !%{disable_libvirt}
 %preun pmda-libvirt
 %{pmda_remove "$1" "libvirt"}
+%endif
 
 %preun pmda-lmsensors
 %{pmda_remove "$1" "lmsensors"}
@@ -3535,7 +3545,9 @@ fi
 %endif
 
 %if !%{disable_python2} || !%{disable_python3}
+%if !%{disable_libvirt}
 %files pmda-libvirt -f pcp-pmda-libvirt-files.rpm
+%endif
 
 %files pmda-lio -f pcp-pmda-lio-files.rpm
 
