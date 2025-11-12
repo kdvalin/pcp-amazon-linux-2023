@@ -203,7 +203,7 @@ ExcludeArch: %{ix86}
 %endif
 
 # Qt development and runtime environment missing components before el6
-%if 0%{?rhel} == 0 || 0%{?rhel} > 5
+%if !%{amazon} && ( 0%{?rhel} == 0 || 0%{?rhel} > 5 )
 %global disable_qt 0
 %if 0%{?fedora} != 0 || 0%{?rhel} > 9
 %global default_qt 6
