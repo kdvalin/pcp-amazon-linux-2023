@@ -20,6 +20,13 @@ Patch7: selinux-pcp.patch
 ExcludeArch: %{ix86}
 %endif
 
+%if "%{_vendor}" == "amazon"
+%global amazon 1
+%else
+%global amazon 0
+%endif
+
+
 # The additional linker flags break out-of-tree PMDAs.
 # https://bugzilla.redhat.com/show_bug.cgi?id=2043092
 %undefine _package_note_flags
